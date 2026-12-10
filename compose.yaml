@@ -29,6 +29,9 @@ services:
 
   # Notre application Rust.
   app:
+        # Construit l'image à partir du Dockerfile présent dans le dossier.
+    build: .
+    
     # Utilise l'image Docker que nous avons construite.
     image: recipe_archive:latest
 
