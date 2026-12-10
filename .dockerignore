@@ -1,0 +1,13 @@
+# Fichiers de compilation Rust
+target/
+
+# Historique Git
+.git/
+.gitignore
+
+# Variables d'environnement et secrets
+.env
+.env.*
+
+# Fichiers temporaires
+*.log

@@ -1,0 +1,55 @@
+
+# Définit les services (conteneurs) de notre application.
+services:
+
+  # Notre serveur de base de données.
+  database:
+    # Image officielle PostgreSQL, version 17.
+    image: postgres:17
+
+    # Nom fixe du conteneur.
+    container_name: recipe_archive_db
+
+    # Variables récupérées depuis le fichier .env.
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+
+    # Rend PostgreSQL accessible depuis notre PC sur le port 5433.
+    ports:
+      - "5433:5432"
+
+    # Conserve les données même si le conteneur est supprimé.
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    # Redémarre automatiquement sauf arrêt manuel.
+    restart: unless-stopped
+
+  # Notre application Rust.
+  app:
+    # Utilise l'image Docker que nous avons construite.
+    image: recipe_archive:latest
+
+    # Nom fixe du conteneur.
+    container_name: recipe_archive_app
+
+    # Attend que PostgreSQL soit démarré.
+    depends_on:
+      - database
+
+    # Adresse de connexion récupérée depuis .env.
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+
+    # Rend l'application accessible sur le port 3000 du PC.
+    ports:
+      - "3000:3000"
+
+    # Redémarre automatiquement sauf arrêt manuel.
+    restart: unless-stopped
+
+# Déclare le volume persistant utilisé par PostgreSQL.
+volumes:
+  postgres_data:
